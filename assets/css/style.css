@@ -893,7 +893,7 @@ body.show-dragon {
   text-align: center;
 }
 
-/* Live row: MMHP → CMDP → KSW → Network+ → YouTube (narrow: wrap; wide: five columns) */
+/* Live row: MMHP → Kuk Sool Won → YouTube → Jukebox → Your The Muse (narrow: wrap; wide: five columns) */
 .dragon-buttons--live {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
