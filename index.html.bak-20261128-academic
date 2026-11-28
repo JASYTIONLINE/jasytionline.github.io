@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="DigiPortAI — your portal to the digital AI universe. Landing page linking to published projects, apps, and community sites."
+    />
+    <title>DigiPortAI — Your Portal to the Digital AI Universe</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- VIDEO OVERLAY (COVERS PAGE WHILE PLAYING) -->
+    <div id="stage" aria-label="Intro video">
+      <video id="intro" autoplay muted playsinline>
+        <source src="/assets/video/index-intro.mp4" type="video/mp4" />
+      </video>
+      <div class="skip-message">
+        Click or press Spacebar to skip intro video
+      </div>
+    </div>
+
+    <!-- Dragon BANNER (25% HEIGHT) -->
+    <header id="dragon">
+      <img
+        src="/assets/images/dai-banner.png"
+        alt="DigiPortAI splash"
+      />
+      <div class="dragon-ui">
+        <h1 class="dragon-title">
+          DigiPortAI — Your Portal to the Digital AI Universe
+        </h1>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT BELOW DRAGON -->
+    <main id="content">
+      <section class="dragon-grid">
+        <div class="portal-links-stack" id="modeButtons">
+          <section
+            class="portal-section portal-section--live"
+            aria-labelledby="live-sites-heading"
+          >
+            <h2 id="live-sites-heading" class="portal-section-heading">
+              Live / Active Sites
+            </h2>
+            <p class="portal-section-caption">
+              These destinations are published and/or in beta testing. They
+              represent at least a minimum viable product. Come back often to see
+              new updates and additions as they roll out.
+            </p>
+            <div class="dragon-buttons dragon-buttons--live">
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="mmhp">
+                    MMHP Event Calendar
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  McAllen Mobile Park community hub for recurring activities,
+                  featured events, and a shared calendar so residents can see what
+                  is happening in one place.
+                </p>
+              </article>
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="ksw">
+                    Kuk Sool Won Academy of Brownsville
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  Brownsville Kuk Sool Won school site with program information and
+                  a student dashboard for martial arts students and families.
+                </p>
+              </article>
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="youtube">
+                    JASYTI on YouTube
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  Official @JasytiOnline channel—project walkthroughs, updates, and
+                  video content from the portal.
+                </p>
+              </article>
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="juke">
+                    JASYTI's Jukebox
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  Interactive jukebox-style music player you can use to browse and
+                  play tracks in the browser.
+                </p>
+              </article>
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="song">
+                    Your The Muse
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  Custom-song experience that turns your story into original
+                  music—free to try—with demos and options tailored to milestones,
+                  tributes, and messages from the heart.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section
+            class="portal-section portal-section--academic"
+            aria-labelledby="academic-demos-heading"
+          >
+            <h2 id="academic-demos-heading" class="portal-section-heading">
+              Academic demos
+            </h2>
+            <p class="portal-section-caption">
+              The sites below are partial builds that showcase work completed as
+              part of academic projects; they are not considered finished products.
+              Check back periodically to see what has been completed and updated.
+            </p>
+            <div class="dragon-buttons dragon-buttons--academic">
+              <article class="project-card">
+                <div class="project-card-actions">
+                  <button type="button" class="button-red" data-mode="lcgf">
+                    Jasytis LCGF Meal Planner
+                  </button>
+                </div>
+                <p class="project-card-desc">
+                  Recipe and meal-planning app for building menus, managing
+                  recipes, and organizing what to cook week to week.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="container">
+        <h2>
+          Welcome to DigiPortAI — the Digital Artificial Intelligence Integrated Solutions portal
+        </h2>
+        <h3>
+          Live and active sites are listed first; academic demos and coursework
+          builds follow below.
+        </h3>
+      </div>
+    </main>
+
+    <footer class="splash-footer">
+      <p>© 2026 John E. Barkle IV — All Rights Reserved</p>
+    </footer>
+    <!-- JS to Remove Video and Handle Navigation -->
+    <script>
+      const vid = document.getElementById("intro");
+      const stage = document.getElementById("stage");
+
+      function showDragon() {
+        stage.remove();
+        document.body.classList.add("show-dragon");
+      }
+
+      // Auto-hide video when it ends
+      vid.addEventListener("ended", showDragon);
+
+      // Fallback: in case video doesn’t autoplay
+      let started = false;
+      vid.addEventListener(
+        "play",
+        () => {
+          started = true;
+        },
+        { once: true }
+      );
+      setTimeout(() => {
+        if (!started) showDragon();
+      }, 3000);
+
+      // Click anywhere to skip
+      stage.addEventListener("click", showDragon);
+
+      // Press spacebar to skip
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          showDragon();
+        }
+      });
+
+      // Custom nav button logic
+      const modeButtons = document.getElementById("modeButtons");
+      if (modeButtons) {
+        modeButtons.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-mode]");
+          if (!btn) return;
+          const mode = btn.getAttribute("data-mode");
+          const map = {
+            juke: "https://jasyti.com/r130-juke-box/",
+            lcgf:
+              "https://r63-recipe-with-gen-ai.vercel.app",
+            mmhp: "https://friendsofmmhp.com/",
+            ksw: "https://kuksoolacademy.com/",
+            song: "http://yourthemuse.com/",
+            youtube: "https://www.youtube.com/@JasytiOnline",
+          };
+          const url = map[mode];
+          if (url) window.open(url, "_blank", "noopener");
+        });
+      }
+
+      document.querySelectorAll("a[href]").forEach((a) => {
+        const href = (a.getAttribute("href") || "").trim();
+        if (!href || href.startsWith("#")) return;
+        const lower = href.toLowerCase();
+        if (
+          lower.startsWith("javascript:") ||
+          lower.startsWith("mailto:") ||
+          lower.startsWith("tel:")
+        ) {
+          return;
+        }
+        a.target = "_blank";
+        const relParts = new Set(
+          (a.getAttribute("rel") || "").split(/\s+/).filter(Boolean)
+        );
+        relParts.add("noopener");
+        relParts.add("noreferrer");
+        a.rel = [...relParts].join(" ");
+      });
+    </script>
+  </body>
+</html>

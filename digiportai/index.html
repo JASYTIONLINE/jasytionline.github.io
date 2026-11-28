@@ -123,6 +123,12 @@
             </div>
           </section>
 
+          <!-- Academic demos block hidden 2026-11-28; preserved for future use. Remove these comment markers to restore it.
+               The h3 below came from the welcome container (under the Welcome h2).
+          <h3>
+          Live and active sites are listed first; academic demos and coursework
+          builds follow below.
+          </h3>
           <section
             class="portal-section portal-section--academic"
             aria-labelledby="academic-demos-heading"
@@ -138,28 +144,6 @@
             <div class="dragon-buttons dragon-buttons--academic">
               <article class="project-card">
                 <div class="project-card-actions">
-                  <button type="button" class="button-red" data-mode="pmp">
-                    Project PMP
-                  </button>
-                </div>
-                <p class="project-card-desc">
-                  Project Management Professional prep hub with study materials
-                  and tools focused on passing the PMP exam.
-                </p>
-              </article>
-              <article class="project-card">
-                <div class="project-card-actions">
-                  <button type="button" class="button-red" data-mode="ghost">
-                    JASYTI's Ghost Kitchen
-                  </button>
-                </div>
-                <p class="project-card-desc">
-                  Full-stack ghost kitchen concept site for exploring menus,
-                  ordering flows, and the digital storefront experience.
-                </p>
-              </article>
-              <article class="project-card">
-                <div class="project-card-actions">
                   <button type="button" class="button-red" data-mode="lcgf">
                     Jasytis LCGF Meal Planner
                   </button>
@@ -171,6 +155,7 @@
               </article>
             </div>
           </section>
+          -->
         </div>
       </section>
 
@@ -178,10 +163,6 @@
         <h2>
           Welcome to DigiPortAI — the Digital Artificial Intelligence Integrated Solutions portal
         </h2>
-        <h3>
-          Live and active sites are listed first; academic demos and coursework
-          builds follow below.
-        </h3>
       </div>
     </main>
 
@@ -233,12 +214,11 @@
           if (!btn) return;
           const mode = btn.getAttribute("data-mode");
           const map = {
-            juke: "https://jasytionline.github.io/r18-juke-box/index.html",
-            pmp: "https://jasyti.com/r60-pmp/",
-            ghost:
-              "https://jasytionline.github.io/r61-fullstack/web-sites/jasytis-ghost-kitchen/",
+            juke: "https://jasyti.com/r130-juke-box/",
+            /* lcgf hidden 2026-11-28
             lcgf:
-              "https://r63-recipe-with-gen-590wkhg6d-jasytionlines-projects.vercel.app/recipes",
+              "https://r63-recipe-with-gen-ai.vercel.app",
+            */
             mmhp: "https://friendsofmmhp.com/",
             ksw: "https://kuksoolacademy.com/",
             song: "http://yourthemuse.com/",
